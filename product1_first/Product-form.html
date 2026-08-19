@@ -1,0 +1,110 @@
+<div class="form-page">
+
+  <h2>{{ isEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+
+  @if (loadError) {
+    <p class="error-banner">{{ loadError }}</p>
+  }
+
+  <form
+    class="product-form"
+    [formGroup]="productForm"
+    (ngSubmit)="submit()">
+
+    <div class="form-field">
+
+      <label for="userName">
+        Username
+      </label>
+
+      <input
+        id="userName"
+        type="text"
+        formControlName="userName"
+        placeholder="Enter username"
+        [class.invalid]=productForm.get('userName')?.touched && productForm.get('userName')?.invalid"
+      >
+
+      @if (
+        productForm.get('userName')?.touched &&
+       productForm.get('userName')?.hasError('required')
+      ) {
+
+        <p class="field-error">
+          Username is required.
+        </p>
+
+      }
+
+      @if (
+       productForm.get('userName')?.touched &&
+        productForm.get('userName')?.hasError('minlength')
+      ) {
+
+        <p class="field-error">
+          Username must contain at least 3 characters.
+        </p>
+
+      }
+
+    </div>
+
+    <div class="form-field">
+
+      <label for="password">
+        Password
+      </label>
+
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="Enter password"
+        [class.invalid]="productForm.get('password')?.touched && productForm.get('password')?.invalid"
+      >
+
+      @if (
+        productForm.get('password')?.touched &&
+        productForm.get('password')?.hasError('required')
+      ) {
+
+        <p class="field-error">
+          Password is required.
+        </p>
+
+      }
+
+      @if (
+        productForm.get('password')?.touched &&
+        productForm.get('password')?.hasError('minlength')
+      ) {
+
+        <p class="field-error">
+          Password must contain at least 6 characters.
+        </p>
+
+      }
+
+    </div>
+
+
+    <div class="form-actions">
+
+      <button type="submit" class="btn btn-primary" [disabled]="submitting">
+        {{ submitting ? 'Saving...' : (isEditMode ? 'Update Product' : 'Add Product') }}
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        routerLink="/products">
+
+        Cancel
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

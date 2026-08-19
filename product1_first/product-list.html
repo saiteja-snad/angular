@@ -1,0 +1,38 @@
+<h2>productList</h2>
+<button routerLink="/products/add">+ Add product</button>
+<br>
+<br>
+@if (products.length > 0) {
+  @for (product of products; track product.id) {
+    <div class="product-card">
+      <h3>
+        {{ product.userName }}
+      </h3>
+      <p>
+        <strong>ID:</strong>
+        {{ product.id }}
+      </p>
+      <p>
+        <strong>Username:</strong>
+        {{ product.userName }}
+      </p>
+      <p>
+        <strong>Password:</strong>
+        {{ product.password }}
+      </p>
+      <button
+        (click)="viewproduct(product.id)">
+        View
+      </button>
+      <button
+        (click)="deleteproduct(product.id)">
+        Delete
+      </button>
+    </div>
+  }
+
+} @else {
+  <p>
+    Loading products...
+  </p>
+}

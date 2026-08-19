@@ -1,0 +1,33 @@
+<div class="details-page">
+
+  @if (loading) {
+    <p class="status-message">Loading product...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  @if (product) {
+    <div class="details-card" appHighlight="#eef2ff">
+      <h2>product Details</h2>
+      <p>
+        <span class="label">ID:</span>
+        {{ product.id }}
+      </p>
+      <p>
+        <span class="label">Username:</span>
+        {{ product.userName }}
+      </p>
+      <p>
+        <span class="label">Password:</span>
+        {{ product.password }}
+      </p>
+      <div class="details-actions">
+        <a class="btn btn-outline" [routerLink]="['/products/edit', product.id]">
+          Edit</a>
+        <a class="btn btn-secondary" routerLink="/products">Back to products</a>
+      </div>
+    </div>
+  }
+</div>

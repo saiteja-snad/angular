@@ -1,0 +1,79 @@
+<div class="auth-page">
+
+  <div class="auth-card" appHighlight="#eef2ff">
+
+    <h2>Login</h2>
+
+    @if (errorMessage) {
+      <p class="error-banner">{{ errorMessage }}</p>
+    }
+
+    <form
+      class="auth-form"
+      [formGroup]="loginForm"
+      (ngSubmit)="submit()">
+
+      <!-- USERNAME -->
+
+      <div class="form-field">
+
+        <label for="userName">Username</label>
+
+        <input
+          id="userName"
+          type="text"
+          formControlName="userName"
+          placeholder="Enter username"
+          [class.invalid]="loginForm.get('userName')?.touched && loginForm.get('userName')?.invalid"
+        >
+
+        @if (
+          loginForm.get('userName')?.touched &&
+          loginForm.get('userName')?.hasError('required')
+        ) {
+          <p class="field-error">Username is required.</p>
+        }
+
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="form-field">
+
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+          [class.invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+        >
+
+        @if (
+          loginForm.get('password')?.touched &&
+          loginForm.get('password')?.hasError('required')
+        ) {
+          <p class="field-error">Password is required.</p>
+        }
+
+      </div>
+
+      <div class="form-actions">
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          {{ submitting ? 'Logging in...' : 'Login' }}
+        </button>
+
+      </div>
+
+    </form>
+
+    <p class="auth-switch">
+      Don't have an account?
+      <a routerLink="/register">Register here</a>
+    </p>
+
+  </div>
+
+</div>
