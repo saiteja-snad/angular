@@ -1,0 +1,82 @@
+<div class="form-page">
+<h1>login page  using reactive</h1>
+
+  <form
+    class="product-form"
+    [formGroup]="productForm"
+    >
+ <div class="form-field">
+
+      <label for="Title"> Title</label>
+      <input id="Title" type="text"
+        formControlName="Title"
+        placeholder="Enter Title"
+        [class.invalid]="productForm.get('Title')?.touched && productForm.get('Title')?.invalid">
+      @if (
+        productForm.get('Title')?.touched &&
+        productForm.get('Title')?.hasError('required')
+      ) {
+        <p class="field-error">Description is required</p>
+      }
+    </div>
+    
+    <div class="form-field">
+
+      <label for="Price"> Price</label>
+      <input id="Price" type="text"
+        formControlName="Price"
+        placeholder="Enter Price"
+        [class.invalid]="productForm.get('Price')?.touched && productForm.get('Price')?.invalid">
+      @if (
+        productForm.get('Price')?.touched &&
+        productForm.get('Price')?.hasError('required')
+      ) {
+        <p class="field-error">Price is required</p>
+      }
+    </div>
+
+    <div class="form-field">
+
+      <label for="Description"> Description</label>
+      <input id="Description" type="text"
+        formControlName="Description"
+        placeholder="Enter Description"
+        [class.invalid]="productForm.get('Description')?.touched && productForm.get('Description')?.invalid">
+      @if (
+        productForm.get('Description')?.touched &&
+        productForm.get('Description')?.hasError('required')
+      ) {
+        <p class="field-error">Description is required</p>
+      }
+    </div>
+
+     
+
+      <div class="form-field">
+
+      <label for="Category"> Category</label>
+      <input id="Category" type="text"
+        formControlName="Category"
+        placeholder="Enter Category"
+        [class.invalid]="productForm.get('Category')?.touched && productForm.get('Category')?.invalid">
+      @if (
+        productForm.get('Category')?.touched &&
+        productForm.get('Category')?.hasError('required')
+      ) {
+        <p class="field-error">Category is required</p>
+      }
+    </div>
+
+    <div class="form-field">
+
+      <label for="Image"> Image</label>
+      <input id="Image" type="text"
+        formControlName="Image"
+        placeholder="Enter Image">
+      
+    </div>
+    <button>submit</button>
+
+  </form>
+
+</div>
